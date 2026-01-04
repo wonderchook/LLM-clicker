@@ -58,6 +58,15 @@ Using **Option+Space** from Windsurf or Terminal triggers ChatGPT's contextual i
 sleep 60 && ./run_claude_loop.sh &
 ```
 
+### Custom interval
+
+Use `-i` or `--interval` to set loop interval in seconds (default: 120):
+
+```bash
+./run_chatgpt_loop.sh -i 90 &      # Every 90 seconds
+./run_claude_loop.sh --interval 60  # Every 60 seconds
+```
+
 ### Keep screen awake
 
 ```bash

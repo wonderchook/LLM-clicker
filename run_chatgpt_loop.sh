@@ -1,10 +1,27 @@
 #!/bin/bash
-# Runs the ChatGPT message script every 60 seconds
+# Runs the ChatGPT message script on a loop
+# Usage: ./run_chatgpt_loop.sh [-i SECONDS]
 # Press Ctrl+C to stop
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+INTERVAL=120  # Default: 2 minutes
 
-echo "Starting ChatGPT automation loop (every 120 seconds)"
+# Parse arguments
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -i|--interval)
+      INTERVAL="$2"
+      shift 2
+      ;;
+    *)
+      echo "Usage: $0 [-i|--interval SECONDS]"
+      echo "  -i, --interval  Loop interval in seconds (default: 120)"
+      exit 1
+      ;;
+  esac
+done
+
+echo "Starting ChatGPT automation loop (every $INTERVAL seconds)"
 echo "Press Ctrl+C to stop"
 echo ""
 
@@ -16,6 +33,6 @@ while true; do
   else
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Error sending message"
   fi
-  echo "Waiting 120 seconds..."
-  sleep 120
+  echo "Waiting $INTERVAL seconds..."
+  sleep $INTERVAL
 done
