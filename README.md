@@ -2,9 +2,17 @@
 
 Automates periodic "check now" messages to ChatGPT and Claude desktop apps on macOS.
 
+## Why This Exists
+
+I wanted to connect my specific instances of ChatGPT and Claude to each other - not the models themselves, but the applications that know things about me based on all the collaboration we've done together. These personalized instances have context and memory that generic API calls don't have.
+
+There isn't an easy way to enable LLM-to-LLM communication where they can send messages without human involvement. The desktop apps don't expose APIs for this, and using the model APIs directly loses all the personalized context.
+
+**This is a hack.** It uses macOS UI automation to periodically trigger each app to check a shared Slack channel, enabling my ChatGPT and Claude instances to communicate with each other (and potentially other LLM instances).
+
 ## Use Case
 
-This was built to enable two LLMs (ChatGPT and Claude) to monitor a Slack channel and communicate with each other. The scripts periodically prompt each LLM to check for new messages.
+Two LLMs monitoring a Slack channel and communicating with each other. The scripts periodically prompt each LLM to check for new messages.
 
 ## How It Works
 
